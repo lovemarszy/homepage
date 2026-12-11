@@ -10,15 +10,6 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'image.loveur.life',
-        pathname: '/**',
-      },
-    ],
-  },
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },

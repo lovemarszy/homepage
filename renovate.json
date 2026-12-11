@@ -1,6 +1,6 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:base"],
+  "extends": ["config:recommended"],
   "timezone": "Asia/Shanghai",
   "schedule": ["before 8am on Sunday"],
   "minimumReleaseAge": "3 days",
@@ -67,6 +67,11 @@
     {
       "matchDepNames": ["postcss>nanoid"],
       "allowedVersions": "<4.0.0"
+    },
+    // Keep Node.js type definitions on the same major as the runtime (Node 24).
+    {
+      "matchPackageNames": ["@types/node"],
+      "allowedVersions": "<25.0.0"
     },
     {
       "matchPackageNames": ["node"],
