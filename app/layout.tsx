@@ -1,6 +1,7 @@
 import { SiteMeta, SiteViewport } from './components/siteMeta'
 import './globals.css'
 import Footer from './components/Footer'
+import Sky from './components/Sky'
 import { Providers } from './components/Providers'
 
 // Load icon styles once, without injecting CSS from client JavaScript.
@@ -22,8 +23,9 @@ export const viewport = SiteViewport
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${overpass.variable} font-sans`} suppressHydrationWarning>
-      <body className="dotback2 box-border flex min-h-[100dvh] flex-col bg-[#F5F5F7] tracking-tight antialiased selection:bg-sky-600/20 dark:bg-[#0d1117] dark:text-gray-100 md:tracking-normal">
+      <body className="box-border flex min-h-[100dvh] flex-col bg-[#F3F2EE] tracking-tight text-[#5f5f64] antialiased selection:bg-sky-600/20 dark:bg-[#04060b] dark:text-[#9aa3b2] md:tracking-normal">
         <Providers>
+          <Sky />
           {children}
           <Footer />
         </Providers>

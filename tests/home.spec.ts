@@ -51,10 +51,10 @@ test('navigation keeps the intended destinations and offers complete touch targe
   const destinations = [
     ['Blog', 'https://blog.loveur.life/'],
     ['Twitter', 'https://twitter.com/Marszy_Official'],
-    ['Github', 'https://github.com/lovemarszy'],
+    ['GitHub', 'https://github.com/lovemarszy'],
     ['Discord', 'https://discordapp.com/users/720870811287814165'],
     ['Telegram', 'https://t.me/Marszy_channel'],
-    ['@Marszy', 'mailto:marszy@loveur.life'],
+    ['Email', 'mailto:marszy@loveur.life'],
   ]
   await expect(navigation.getByRole('link')).toHaveCount(destinations.length)
   for (const [name, href] of destinations) {
@@ -62,7 +62,7 @@ test('navigation keeps the intended destinations and offers complete touch targe
     await expect(link).toHaveAttribute('href', href)
     expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(44)
     await expect(link.locator('svg')).toHaveCount(1)
-    if (!['Blog', '@Marszy'].includes(name)) {
+    if (!['Blog', 'Email'].includes(name)) {
       await expect(link).toHaveAttribute('target', '_blank')
       await expect(link).toHaveAttribute('rel', /noopener/)
       await expect(link).toHaveAttribute('rel', /noreferrer/)
@@ -81,8 +81,8 @@ test('system theme changes apply and link transitions recover afterward', async 
     new RegExp(`\\b${testInfo.project.use.colorScheme}\\b`),
   )
   for (const [colorScheme, background] of [
-    ['dark', 'rgb(13, 17, 23)'],
-    ['light', 'rgb(245, 245, 247)'],
+    ['dark', 'rgb(4, 6, 11)'],
+    ['light', 'rgb(243, 242, 238)'],
   ] as const) {
     await page.emulateMedia({ colorScheme })
     await expect(page.locator('body')).toHaveCSS('background-color', background)
@@ -97,9 +97,9 @@ test('a saved theme preference survives reload and overrides system changes', as
   await page.addInitScript(() => localStorage.setItem('theme', 'dark'))
   await page.emulateMedia({ colorScheme: 'light' })
   await page.goto('/')
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(4, 6, 11)')
   await page.reload()
-  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(13, 17, 23)')
+  await expect(page.locator('body')).toHaveCSS('background-color', 'rgb(4, 6, 11)')
 })
 
 test('keyboard users can locate the focused link', async ({ page, browserName }) => {
