@@ -33,8 +33,8 @@ export const SiteMeta: Metadata = {
 
 export const SiteViewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#F5F5F7' },
-    { media: '(prefers-color-scheme: dark)', color: '#0d1117' },
+    { media: '(prefers-color-scheme: light)', color: '#F3F2EE' },
+    { media: '(prefers-color-scheme: dark)', color: '#04060b' },
   ],
   width: 'device-width',
   initialScale: 1,

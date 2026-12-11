@@ -22,10 +22,75 @@
   }
 }
 
-.dotback2 {
-  background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
-  background-size: 20px 20px;
+/* Background sky (see components/Sky.tsx): day star chart, night Milky Way. */
+.sky,
+.sky > * {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
 }
-.dark .dotback2 {
-  background-image: radial-gradient(#1f2937 1px, transparent 1px);
+.sky {
+  z-index: 0;
+  /* The grain blends against this colour, so it must match the page background. */
+  background: #f3f2ee;
+}
+.dark .sky {
+  background: #04060b;
+}
+.sky-layer {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 40%, rgba(255, 255, 255, 0.7), transparent 75%),
+    radial-gradient(ellipse 120% 100% at 50% 50%, transparent 55%, rgba(60, 50, 40, 0.07) 100%);
+}
+.dark .sky-layer {
+  background: radial-gradient(
+    ellipse 120% 90% at 50% 45%,
+    transparent 45%,
+    rgba(0, 0, 0, 0.6) 100%
+  );
+}
+.sky-canvas {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.sky-canvas.is-ready {
+  opacity: 1;
+}
+.sky-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  mix-blend-mode: soft-light;
+  opacity: 0.55;
+}
+.dark .sky-grain {
+  opacity: 0.35;
+}
+.sky > .sky-twinkle {
+  inset: auto;
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  animation: sky-twinkle ease-in-out infinite;
+}
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-canvas {
+    transition: none;
+  }
+  .sky-twinkle {
+    display: none;
+  }
 }
