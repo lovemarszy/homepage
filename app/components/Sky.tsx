@@ -356,6 +356,8 @@ export default function Sky() {
     const night = resolvedTheme === 'dark'
     let width = window.innerWidth
     let height = window.innerHeight
+    // Touch browsers change the height a little when the address bar hides; skip those.
+    const tolerance = window.matchMedia('(pointer: coarse)').matches ? 160 : 0
     const render = () => {
       setTwinkles(draw(canvas, night))
       setReady(true)
@@ -363,8 +365,7 @@ export default function Sky() {
     render()
     let timer: ReturnType<typeof setTimeout> | undefined
     const onResize = () => {
-      // Mobile browsers change the height a little when the address bar hides; skip those.
-      if (window.innerWidth === width && Math.abs(window.innerHeight - height) < 160) return
+      if (window.innerWidth === width && Math.abs(window.innerHeight - height) <= tolerance) return
       width = window.innerWidth
       height = window.innerHeight
       clearTimeout(timer)
@@ -388,7 +389,7 @@ export default function Sky() {
           style={{
             left: t.x,
             top: t.y,
-            background: `radial-gradient(circle, rgba(${t.color},.06), rgba(${t.color},0) 70%)`,
+            background: `radial-gradient(circle, rgba(${t.color},.4), rgba(${t.color},0) 50%)`,
             animationDuration: `${t.duration}s`,
             animationDelay: `${t.delay}s`,
           }}

@@ -30,7 +30,8 @@
   pointer-events: none;
 }
 .sky {
-  z-index: 0;
+  /* Stay behind all page content, including pages without their own z-index (404). */
+  z-index: -1;
   /* The grain blends against this colour, so it must match the page background. */
   background: #f3f2ee;
 }
