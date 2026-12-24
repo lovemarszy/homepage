@@ -141,6 +141,20 @@ test('reduced motion disables link transitions', async ({ page }) => {
   )
 })
 
+test('the 404 message is not hidden behind the background', async ({ page }) => {
+  // Reduced motion keeps the background still, so only the text can change the pixels.
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/missing-page')
+  await expect(page.locator('.sky-canvas.is-ready')).toBeAttached()
+  await page.evaluate(() => document.fonts.ready)
+  const heading = page.getByRole('heading', { level: 1 })
+  await expect(heading).toHaveText('404')
+  const clip = (await heading.boundingBox())!
+  const withText = await page.screenshot({ clip })
+  await heading.evaluate(element => (element.style.visibility = 'hidden'))
+  expect(withText.equals(await page.screenshot({ clip }))).toBe(false)
+})
+
 test('short links redirect permanently and missing pages return 404', async ({ request }) => {
   for (const [path, destination] of [
     ['/blog', 'https://blog.loveur.life/'],

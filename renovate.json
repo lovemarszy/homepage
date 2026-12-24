@@ -68,6 +68,10 @@
       "matchDepNames": ["postcss>nanoid"],
       "allowedVersions": "<4.0.0"
     },
+    {
+      "matchDepNames": ["cross-spawn@7"],
+      "allowedVersions": "<8.0.0"
+    },
     // Keep Node.js type definitions on the same major as the runtime (Node 24).
     {
       "matchPackageNames": ["@types/node"],
